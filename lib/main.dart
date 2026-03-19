@@ -1,0 +1,32 @@
+import 'package:finance_ai/features/upload/presentation/pages/upload_page.dart';
+import 'package:flutter/material.dart';
+import 'package:finance_ai/core/constants/app_constants.dart';
+import 'package:finance_ai/core/di/injection.dart';
+import 'package:finance_ai/core/network/supabase_client_provider.dart';
+import 'package:finance_ai/core/theme/app_theme.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await SupabaseClientProvider.initialize(
+    url: AppConstants.supabaseUrl,
+    anonKey: AppConstants.supabaseAnonKey,
+  );
+  await configureDependencies();
+  runApp(const FinanceAiApp());
+}
+
+class FinanceAiApp extends StatelessWidget {
+  const FinanceAiApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: AppConstants.appName,
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.lightTheme,
+      darkTheme: AppTheme.darkTheme,
+      themeMode: ThemeMode.light,
+      home: const UploadPage(),
+    );
+  }
+}

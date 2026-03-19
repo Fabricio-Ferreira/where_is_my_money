@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cadê Meu Dinheiro? - Personal Finance AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#00a383",
+                        "accent": "#ec5b13",
+                        "background-light": "#f8faf9",
+                        "background-dark": "#0f1715",
+                    },
+                    fontFamily: {
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="max-w-[1200px] mx-auto px-6 py-8">
+<!-- TopNavBar -->
+<header class="flex items-center justify-between mb-12">
+<div class="flex items-center gap-3">
+<div class="bg-primary p-2 rounded-lg text-white">
+<span class="material-symbols-outlined block">account_balance_wallet</span>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Cadê Meu Dinheiro?</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none transition-all w-64" placeholder="Search transactions..." type="text"/>
+</div>
+<button class="bg-accent hover:bg-accent/90 text-white px-5 py-2.5 rounded-lg font-semibold text-sm transition-all flex items-center gap-2 shadow-sm shadow-accent/20">
+<span class="material-symbols-outlined text-sm">cloud_upload</span>
+                Upload Extract
+            </button>
+<div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 flex items-center justify-center overflow-hidden border border-slate-200 dark:border-slate-600">
+<img alt="User profile avatar smiling woman" class="object-cover w-full h-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8K8IYTAZT71I7f248tYypIISV5nn8LNIwUv2U4Zm6w2WFjFXgztzrZwzwKDQEb0_Jd-imyfH0CIdUuHK4vg9jbW4hyxn4YGUkzs7W44VzDSjahJ5pyfLE_e3aEPtaNWPXW8EIEv12BOGdXTha8P9u50ZfReXMXBWGGiPRn5ufNYnEtmI4UNINaQXXDAk6wKk77bbfTroZfwcCtZ9G_tq_bCH2gKAPR_nwr5Yga1vP_KHj0_kRpkCMZBiQNnNrhd3CMZqFHMhgvBk"/>
+</div>
+</div>
+</header>
+<main>
+<!-- Financial Summary Cards -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Outflow</span>
+<span class="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs font-bold px-2 py-1 rounded-full">-12%</span>
+</div>
+<div class="text-3xl font-bold text-slate-900 dark:text-white mb-1">R$ 4.250,00</div>
+<p class="text-xs text-slate-400">vs last month R$ 4.830,00</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Inflow</span>
+<span class="bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold px-2 py-1 rounded-full">+5%</span>
+</div>
+<div class="text-3xl font-bold text-slate-900 dark:text-white mb-1">R$ 8.500,00</div>
+<p class="text-xs text-slate-400">Payroll &amp; Dividends</p>
+</div>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm ring-1 ring-primary/10">
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Net Balance</span>
+<span class="bg-emerald-50 dark:bg-emerald-900/20 text-emerald-600 dark:text-emerald-400 text-xs font-bold px-2 py-1 rounded-full">+8%</span>
+</div>
+<div class="text-3xl font-bold text-primary mb-1">R$ 4.250,00</div>
+<p class="text-xs text-slate-400">Updated via AI just now</p>
+</div>
+</section>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-12">
+<!-- Left Column: AI Insights -->
+<div class="lg:col-span-6">
+<div class="flex items-center justify-between mb-6">
+<h2 class="text-xl font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-accent">auto_awesome</span>
+                        Smart Insights
+                    </h2>
+<button class="text-primary text-sm font-medium hover:underline">View all</button>
+</div>
+<div class="space-y-4">
+<div class="flex gap-4 p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group cursor-pointer hover:border-accent/30 transition-all">
+<div class="h-24 w-24 rounded-lg bg-red-50 dark:bg-red-900/10 flex-shrink-0 overflow-hidden">
+<img alt="Delivery motorcycle on city street" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDQnecgQPVn6dlT3nKHGlLSiweBvb9INpA0aJ1sEOTecZVWqsRxDKLyi0Gq56kAjV02h8mceBpbjP-Yjgo3p3GLljA8OdCJbDo45a3JFmKOXxtMlyBp-ACTg37lg9f1yFpnVJErUIxqtAHEw15QK7uZ9KUkUloOiXr8kfvnrSptJypvtaM3vvtAq0DsuR3DlOTm294rbFXL-aEDMqCkccYi6rOsi9biirFz-2sSf2an5VawQO_3UEx2jkqSrCzDev6zKXaeiodjlPE"/>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">Heavy delivery spending</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Cadê Meu Dinheiro? noticed you spent 32% more on food delivery.</p>
+<div class="mt-3 flex items-center gap-2">
+<span class="text-xs font-semibold px-2 py-0.5 rounded bg-accent/10 text-accent uppercase">Warning</span>
+</div>
+</div>
+</div>
+<div class="flex gap-4 p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm group cursor-pointer hover:border-primary/30 transition-all">
+<div class="h-24 w-24 rounded-lg bg-emerald-50 dark:bg-emerald-900/10 flex-shrink-0 overflow-hidden">
+<img alt="Streaming app interface on tablet" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA2l3MfkIENkzMnnyUwNJV_AWVdAU1VcDEhTDqfTTrDAreS50GBYTRDclVWOBe1IGNuIdI5b11nd6BfnRrV6of4wLEIRYUMbCIlUKCBUeZ39DT9osMNoX71wbc9eZKmdWgmlAyaIKxKFrGLwlmen5RL7P7ybCbgOWXFfbKzHCPzYubZKIOlez96idbMyWZaumGETCqfmmOjGwABVcLnM-owXvopmzgN_61B_HsjmlnzG2AYTDm1eNlfm8DcXSneOkPRL8AxtBOnmU0"/>
+</div>
+<div class="flex flex-col justify-center">
+<h3 class="font-bold text-slate-900 dark:text-white mb-1">Found R$ 300 monthly</h3>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">Optimization AI found unused subscriptions.</p>
+<div class="mt-3 flex items-center gap-2">
+<span class="text-xs font-semibold px-2 py-0.5 rounded bg-primary/10 text-primary uppercase">Optimization</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Categories with Donut Chart -->
+<div class="lg:col-span-6">
+<h2 class="text-xl font-bold mb-6">Spending Analysis</h2>
+<div class="bg-white dark:bg-slate-900 p-8 rounded-xl border border-slate-100 dark:border-slate-800 shadow-sm h-[calc(100%-3.5rem)] flex items-center">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 w-full items-center">
+<div class="relative aspect-square flex items-center justify-center">
+<!-- SVG Donut Chart -->
+<svg class="w-full h-full -rotate-90" viewbox="0 0 100 100">
+<!-- Rent & Utilities (42%) -->
+<circle class="text-primary/40" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="0" stroke-width="12"></circle>
+<!-- Food & Dining (28%) -->
+<circle class="text-accent" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="105.5" stroke-width="12"></circle>
+<!-- Transport (19%) -->
+<circle class="text-primary" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="175.8" stroke-width="12"></circle>
+<!-- Subscriptions (11%) -->
+<circle class="text-primary/60" cx="50" cy="50" fill="transparent" r="40" stroke="currentColor" stroke-dasharray="251.2" stroke-dashoffset="223.5" stroke-width="12"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-slate-400 text-xs font-semibold uppercase">Total</span>
+<span class="text-2xl font-bold text-slate-900 dark:text-white">R$ 4.250</span>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-accent"></span>
+<span class="text-sm font-medium">Food &amp; Dining</span>
+</div>
+<div class="text-right text-sm">
+<p class="font-bold">R$ 1.200</p>
+<p class="text-slate-400 text-xs">28%</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="text-sm font-medium">Transport</span>
+</div>
+<div class="text-right text-sm">
+<p class="font-bold">R$ 800</p>
+<p class="text-slate-400 text-xs">19%</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary/60"></span>
+<span class="text-sm font-medium">Subscriptions</span>
+</div>
+<div class="text-right text-sm">
+<p class="font-bold">R$ 450</p>
+<p class="text-slate-400 text-xs">11%</p>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary/40"></span>
+<span class="text-sm font-medium">Rent &amp; Utilities</span>
+</div>
+<div class="text-right text-sm">
+<p class="font-bold">R$ 1.800</p>
+<p class="text-slate-400 text-xs">42%</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

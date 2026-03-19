@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#ec5b13",
+                        "background-light": "#f8f6f6",
+                        "background-dark": "#221610",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<title>Personal Finance AI - Upload</title>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+<header class="w-full border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-background-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<div class="bg-primary p-1.5 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-2xl">account_balance_wallet</span>
+</div>
+<h1 class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">Finance AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:text-primary dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-sm font-semibold leading-none">Alex Silva</p>
+<p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Plano Pro</p>
+</div>
+<div class="h-10 w-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden ring-2 ring-primary/10" data-alt="User profile avatar photo">
+<img alt="Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrb8fQtqTBeVVjDg0Hef0iYdb1TsjepZyZ3EfOGTV_BIp8CM68iwM-ibJzPMH5kFHWY8gu-CIxS_8wzmzI-YCBGFLOBE67xZwccBipfXI1b2ajDvNuw9bQMHQwBihcei6WXROUTuADdyBcME431nMZbWAZHQAN2YDXEyYyirHp6_q-vQXALSQwQxbibhatMYjUqYSeP9yPiHvNc5VqstV1OPL1aogd9n-HrSs-qW1jYWv6jNMe3z-Xew8cny2AUs6vP35Ix3FlC3s"/>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow flex flex-col items-center justify-center px-6 py-12">
+<div class="w-full max-w-3xl animate-in fade-in slide-in-from-bottom-4 duration-700">
+<div class="text-center mb-10">
+<h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white mb-4">
+                    Análise de Gastos Inteligente
+                </h2>
+<p class="text-lg text-slate-600 dark:text-slate-400 max-w-xl mx-auto leading-relaxed">
+                    Envie seu extrato (CSV ou PDF) e descubra para onde seu dinheiro está indo com nossa inteligência artificial.
+                </p>
+</div>
+<div class="bg-white dark:bg-slate-900/40 rounded-3xl p-4 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200 dark:border-slate-800">
+<div class="relative group cursor-pointer border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-primary dark:hover:border-primary rounded-2xl transition-all duration-300 bg-slate-50/50 dark:bg-slate-900/20 p-12 md:p-20 flex flex-col items-center justify-center text-center">
+<div class="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-4xl">cloud_upload</span>
+</div>
+<h3 class="text-xl font-bold mb-2">Arraste seus arquivos aqui</h3>
+<p class="text-slate-500 dark:text-slate-400 mb-8 max-w-xs">
+                        Suporta arquivos .CSV e .PDF exportados diretamente do seu banco.
+                    </p>
+<button class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-8 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity flex items-center gap-2">
+<span class="material-symbols-outlined text-xl">folder_open</span>
+                        Selecionar Arquivo
+                    </button>
+<input accept=".pdf,.csv" class="absolute inset-0 opacity-0 cursor-pointer" type="file"/>
+</div>
+</div>
+<div class="mt-8 flex justify-center">
+<button class="bg-primary text-white w-full max-w-sm py-4 rounded-xl font-bold text-lg shadow-lg shadow-primary/20 hover:shadow-primary/40 hover:-translate-y-0.5 transition-all flex items-center justify-center gap-3">
+<span class="material-symbols-outlined">analytics</span>
+                    Analisar agora
+                </button>
+</div>
+</div>
+</main>
+<footer class="w-full py-12 px-6">
+<div class="max-w-6xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="flex items-start gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
+<div class="p-2 bg-emerald-100 dark:bg-emerald-900/30 rounded-lg">
+<span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400">lock</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-1">Criptografia de ponta</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-snug">Seus dados bancários estão protegidos com segurança de nível bancário.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
+<div class="p-2 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
+<span class="material-symbols-outlined text-blue-600 dark:text-blue-400">shield_person</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-1">Privacidade total</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-snug">Nós nunca compartilhamos ou vendemos seus dados para terceiros.</p>
+</div>
+</div>
+<div class="flex items-start gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800">
+<div class="p-2 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
+<span class="material-symbols-outlined text-purple-600 dark:text-purple-400">verified_user</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 dark:text-white mb-1">Conformidade LGPD</h4>
+<p class="text-sm text-slate-500 dark:text-slate-400 leading-snug">Processamento de dados totalmente adequado às normas brasileiras.</p>
+</div>
+</div>
+</div>
+<div class="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-slate-500 dark:text-slate-500">
+<p>© 2024 Finance AI S.A. Todos os direitos reservados.</p>
+<div class="flex gap-6">
+<a class="hover:text-primary transition-colors" href="#">Termos de Uso</a>
+<a class="hover:text-primary transition-colors" href="#">Privacidade</a>
+<a class="hover:text-primary transition-colors" href="#">Ajuda</a>
+</div>
+</div>
+</div>
+</footer>
+</body></html>
