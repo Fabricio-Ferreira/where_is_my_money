@@ -1,10 +1,15 @@
+import 'dart:typed_data';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:google_fonts/google_fonts.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:finance_ai/core/di/injection.dart';
 import 'package:finance_ai/core/theme/app_colors.dart';
 import 'package:finance_ai/core/widgets/app_footer.dart';
 import 'package:finance_ai/core/widgets/app_header.dart';
 import 'package:finance_ai/features/analysis/presentation/pages/dashboard_page.dart';
+import 'package:finance_ai/features/auth/presentation/pages/login_page.dart';
 import 'package:finance_ai/features/upload/presentation/bloc/upload_bloc.dart';
 import 'package:finance_ai/features/upload/presentation/bloc/upload_event.dart';
 import 'package:finance_ai/features/upload/presentation/bloc/upload_state.dart';
@@ -53,6 +58,31 @@ class UploadPage extends StatelessWidget {
 
 class _UploadSection extends StatelessWidget {
   const _UploadSection();
+
+  Future<void> _handleFileSelected(
+    BuildContext context,
+    String fileName,
+    Uint8List fileBytes,
+    String fileType,
+  ) async {
+    final isAuthenticated =
+        getIt<SupabaseClient>().auth.currentUser != null;
+    if (!isAuthenticated) {
+      final didLogin = await Navigator.of(context).push<bool>(
+        MaterialPageRoute<bool>(builder: (_) => const LoginPage()),
+      );
+      if (didLogin != true || !context.mounted) return;
+    }
+    if (context.mounted) {
+      context.read<UploadBloc>().add(
+            UploadEvent.selectFile(
+              fileName: fileName,
+              fileBytes: fileBytes,
+              fileType: fileType,
+            ),
+          );
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -168,13 +198,12 @@ class _UploadSection extends StatelessWidget {
                           ),
                             orElse: () => DropZoneWidget(
                               onFileSelected: (name, bytes, type) {
-                                context.read<UploadBloc>().add(
-                                      UploadEvent.selectFile(
-                                        fileName: name,
-                                        fileBytes: bytes,
-                                        fileType: type,
-                                      ),
-                                    );
+                                _handleFileSelected(
+                                  context,
+                                  name,
+                                  bytes,
+                                  type,
+                                );
                               },
                             ),
                           ),
@@ -295,7 +324,12 @@ class _FeatureChip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(emoji, style: const TextStyle(fontSize: 18)),
+          Text(
+            emoji,
+            style: GoogleFonts.notoColorEmoji(
+              textStyle: const TextStyle(fontSize: 18),
+            ),
+          ),
           const SizedBox(width: 8),
           Text(
             label,

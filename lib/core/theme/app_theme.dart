@@ -9,6 +9,7 @@ class AppTheme {
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
+      fontFamilyFallback: const <String>['Noto Sans'],
       brightness: Brightness.light,
       colorSchemeSeed: primaryColor,
       scaffoldBackgroundColor: backgroundLight,
@@ -91,6 +92,7 @@ class AppTheme {
   static ThemeData get darkTheme {
     return ThemeData(
       useMaterial3: true,
+      fontFamilyFallback: const <String>['Noto Sans'],
       brightness: Brightness.dark,
       colorSchemeSeed: primaryColor,
       scaffoldBackgroundColor: backgroundDark,

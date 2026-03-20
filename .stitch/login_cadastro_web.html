@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html lang="pt-BR"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error-container": "#93000a",
+              "on-tertiary": "#ffffff",
+              "surface-container-low": "#eef5f3",
+              "on-secondary-fixed": "#002018",
+              "primary-fixed": "#7cf8d4",
+              "on-tertiary-fixed-variant": "#7e2b1f",
+              "surface": "#f4fbf9",
+              "background": "#f4fbf9",
+              "secondary-container": "#beeddb",
+              "on-tertiary-fixed": "#400100",
+              "surface-container-high": "#e3eae8",
+              "on-primary-container": "#f5fff9",
+              "primary-container": "#00846a",
+              "on-secondary": "#ffffff",
+              "secondary-fixed-dim": "#a2d0bf",
+              "on-primary-fixed-variant": "#005140",
+              "inverse-surface": "#2b3231",
+              "surface-container-highest": "#dde4e2",
+              "outline": "#6d7a74",
+              "outline-variant": "#bccac3",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#006b55",
+              "on-secondary-container": "#416d5f",
+              "tertiary-fixed-dim": "#ffb4a7",
+              "secondary": "#3b6659",
+              "secondary-fixed": "#beeddb",
+              "primary": "#006953",
+              "inverse-on-surface": "#ebf2f0",
+              "surface-container": "#e8efed",
+              "on-background": "#161d1c",
+              "surface-variant": "#dde4e2",
+              "tertiary-fixed": "#ffdad4",
+              "error": "#ba1a1a",
+              "on-surface": "#161d1c",
+              "on-tertiary-container": "#fffbff",
+              "on-secondary-fixed-variant": "#234e41",
+              "on-primary-fixed": "#002018",
+              "surface-dim": "#d4dbda",
+              "inverse-primary": "#5ddbb8",
+              "surface-bright": "#f4fbf9",
+              "primary-fixed-dim": "#5ddbb8",
+              "tertiary-container": "#b95748",
+              "on-surface-variant": "#3d4a44",
+              "tertiary": "#9a3f32",
+              "on-primary": "#ffffff",
+              "on-error": "#ffffff",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Plus Jakarta Sans"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- Top Navigation Suppressed for Login Journey as per "The Destination Rule" -->
+<main class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+<!-- Organic Background Elements -->
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-secondary-container/30 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-primary-container/10 blur-[120px] rounded-full"></div>
+<div class="w-full max-w-md z-10">
+<!-- Brand Identity -->
+<div class="text-center mb-8">
+<h1 class="text-3xl font-extrabold bg-gradient-to-br from-primary to-primary-container bg-clip-text text-transparent tracking-tight">
+                    O que gastei?
+                </h1>
+<p class="text-on-surface-variant mt-2 font-medium">Controle financeiro editorial.</p>
+</div>
+<!-- Login Card -->
+<div class="bg-surface-container-lowest rounded-3xl p-8 shadow-[0_20px_40px_rgba(0,105,83,0.05)] border border-outline-variant/15">
+<!-- Tabs -->
+<div class="flex p-1 bg-surface-container-low rounded-full mb-8">
+<button class="flex-1 py-2.5 text-sm font-semibold rounded-full bg-surface-container-lowest text-primary shadow-sm transition-all duration-300">
+                        Entrar
+                    </button>
+<button class="flex-1 py-2.5 text-sm font-medium rounded-full text-on-surface-variant hover:text-primary transition-all duration-300">
+                        Cadastrar
+                    </button>
+</div>
+<!-- Form -->
+<form class="space-y-6">
+<!-- Email Field -->
+<div class="space-y-2">
+<label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant ml-1">Email</label>
+<div class="relative group">
+<input class="w-full px-5 py-4 bg-surface-container rounded-2xl border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary transition-all duration-200 text-on-surface placeholder:text-outline outline-none" placeholder="seu@email.com" type="email"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">mail</span>
+</div>
+</div>
+<!-- Password Field -->
+<div class="space-y-2">
+<div class="flex justify-between items-center px-1">
+<label class="text-xs font-bold uppercase tracking-wider text-on-surface-variant">Senha</label>
+<a class="text-xs font-semibold text-primary hover:underline" href="#">Esqueci minha senha</a>
+</div>
+<div class="relative group">
+<input class="w-full px-5 py-4 bg-surface-container rounded-2xl border-none ring-1 ring-outline-variant/20 focus:ring-2 focus:ring-primary transition-all duration-200 text-on-surface placeholder:text-outline outline-none" placeholder="••••••••" type="password"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">lock</span>
+</div>
+</div>
+<!-- Primary Action -->
+<button class="w-full py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold rounded-full shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-95 transition-all duration-200" type="submit">
+                        Entrar
+                    </button>
+</form>
+<!-- Divider -->
+<div class="relative my-8">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/30"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase tracking-widest font-bold text-outline bg-surface-container-lowest px-4">
+                        OU CONTINUE COM
+                    </div>
+</div>
+<!-- Social Login -->
+<button class="w-full py-4 bg-surface-container-lowest border border-outline-variant/30 text-on-surface font-semibold rounded-full flex items-center justify-center gap-3 hover:bg-surface-container-low transition-all duration-200">
+<svg class="w-5 h-5" viewbox="0 0 24 24">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.26.81-.58z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"></path>
+</svg>
+                    Continuar com Google
+                </button>
+</div>
+<!-- Contextual Footer -->
+<p class="text-center mt-8 text-sm text-on-surface-variant">
+                Novo por aqui? <a class="text-primary font-bold hover:underline" href="#">Crie sua conta editorial agora</a>
+</p>
+</div>
+</main>
+<!-- Footer from JSON Blueprint -->
+<footer class="w-full mt-auto rounded-t-[2rem] bg-[#eef5f3] dark:bg-[#1c2624]">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 w-full max-w-7xl mx-auto">
+<div class="mb-6 md:mb-0">
+<span class="font-bold text-[#161d1c] dark:text-[#f4fbf9] block mb-2">O que gastei?</span>
+<p class="text-sm font-['Plus_Jakarta_Sans'] text-[#3d4a44] dark:text-[#bccac3]">© 2024 O que gastei? - Editorial Financial Ledger</p>
+</div>
+<nav class="flex flex-wrap justify-center gap-6">
+<a class="text-sm font-['Plus_Jakarta_Sans'] text-[#3d4a44] hover:text-[#006953] transition-transform hover:translate-y-[-1px]" href="#">Termos de Uso</a>
+<a class="text-sm font-['Plus_Jakarta_Sans'] text-[#3d4a44] hover:text-[#006953] transition-transform hover:translate-y-[-1px]" href="#">Privacidade</a>
+<a class="text-sm font-['Plus_Jakarta_Sans'] text-[#3d4a44] hover:text-[#006953] transition-transform hover:translate-y-[-1px]" href="#">Contato</a>
+<a class="text-sm font-['Plus_Jakarta_Sans'] text-[#3d4a44] hover:text-[#006953] transition-transform hover:translate-y-[-1px]" href="#">FAQ</a>
+</nav>
+</div>
+</footer>
+</body></html>

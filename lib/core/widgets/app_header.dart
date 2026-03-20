@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:finance_ai/core/constants/app_constants.dart';
 import 'package:finance_ai/core/theme/app_colors.dart';
+import 'package:finance_ai/features/auth/presentation/pages/login_page.dart';
 
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final String? userName;
@@ -194,20 +195,27 @@ class _LoginButton extends StatelessWidget {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     return Container(
       decoration: BoxDecoration(
-        color: isDark ? const Color(0xFF064E3B).withValues(alpha: 0.5) : Colors.white,
+        color: isDark
+            ? const Color(0xFF064E3B).withValues(alpha: 0.5)
+            : Colors.white,
         borderRadius: BorderRadius.circular(999),
         border: Border.all(
-          color: isDark ? const Color(0xFF047857).withValues(alpha: 0.5) : const Color(0xFFE2E8F0),
+          color: isDark
+              ? const Color(0xFF047857).withValues(alpha: 0.5)
+              : const Color(0xFFE2E8F0),
         ),
       ),
       child: Material(
         color: Colors.transparent,
         borderRadius: BorderRadius.circular(999),
         child: InkWell(
-          onTap: () {},
+          onTap: () => _navigateToLogin(context),
           borderRadius: BorderRadius.circular(999),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 24,
+              vertical: 8,
+            ),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -228,6 +236,12 @@ class _LoginButton extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+
+  void _navigateToLogin(BuildContext context) {
+    Navigator.of(context).push(
+      MaterialPageRoute<bool>(builder: (_) => const LoginPage()),
     );
   }
 }
