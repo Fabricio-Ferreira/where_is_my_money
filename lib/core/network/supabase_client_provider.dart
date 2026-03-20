@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 class SupabaseClientProvider {
@@ -11,6 +12,13 @@ class SupabaseClientProvider {
     await Supabase.initialize(
       url: url,
       anonKey: anonKey,
+      authOptions: FlutterAuthClientOptions(
+        // PKCE stores a code_verifier when requesting reset; it must be read
+        // back in the *same* browser storage. Email links are often opened in
+        // another app/profile, so exchange fails. Implicit puts tokens in the
+        // URL hash instead — works for password recovery on web.
+        authFlowType: kIsWeb ? AuthFlowType.implicit : AuthFlowType.pkce,
+      ),
     );
   }
 

@@ -8,6 +8,7 @@ import 'package:finance_ai/features/auth/domain/repositories/auth_repository.dar
 import 'package:finance_ai/features/auth/domain/usecases/get_current_user.dart';
 import 'package:finance_ai/features/auth/domain/usecases/sign_in_with_email.dart';
 import 'package:finance_ai/features/auth/domain/usecases/sign_out.dart';
+import 'package:finance_ai/features/auth/domain/usecases/send_password_reset_email.dart';
 import 'package:finance_ai/features/auth/domain/usecases/sign_up_with_email.dart';
 import 'package:finance_ai/features/auth/presentation/bloc/auth_bloc.dart';
 import 'package:finance_ai/features/upload/data/datasources/upload_remote_data_source.dart';
@@ -47,6 +48,7 @@ Future<void> configureDependencies() async {
   getIt.registerLazySingleton(() => SignUpWithEmail(getIt()));
   getIt.registerLazySingleton(() => SignOut(getIt()));
   getIt.registerLazySingleton(() => GetCurrentUser(getIt()));
+  getIt.registerLazySingleton(() => SendPasswordResetEmail(getIt()));
 
   // Auth - Bloc
   getIt.registerFactory(

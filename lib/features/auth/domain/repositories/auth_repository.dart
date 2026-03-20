@@ -21,4 +21,9 @@ abstract class AuthRepository {
   Future<Either<Failure, UserEntity>> getCurrentUser();
 
   Stream<UserEntity?> get authStateChanges;
+
+  Future<Either<Failure, Unit>> sendPasswordResetEmail({
+    required String email,
+    String? redirectTo,
+  });
 }

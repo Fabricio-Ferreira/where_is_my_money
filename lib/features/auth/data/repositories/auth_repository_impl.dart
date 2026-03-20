@@ -77,4 +77,20 @@ class AuthRepositoryImpl implements AuthRepository {
   @override
   Stream<UserEntity?> get authStateChanges =>
       remoteDataSource.authStateChanges;
+
+  @override
+  Future<Either<Failure, Unit>> sendPasswordResetEmail({
+    required String email,
+    String? redirectTo,
+  }) async {
+    try {
+      await remoteDataSource.sendPasswordResetEmail(
+        email: email,
+        redirectTo: redirectTo,
+      );
+      return const Right(unit);
+    } on AuthException catch (e) {
+      return Left(AuthFailure(e.message));
+    }
+  }
 }

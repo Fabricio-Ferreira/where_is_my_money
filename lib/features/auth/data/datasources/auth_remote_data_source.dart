@@ -21,6 +21,11 @@ abstract class AuthRemoteDataSource {
   Future<UserModel> getCurrentUser();
 
   Stream<UserModel?> get authStateChanges;
+
+  Future<void> sendPasswordResetEmail({
+    required String email,
+    String? redirectTo,
+  });
 }
 
 class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
@@ -63,6 +68,11 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
       );
       if (response.user == null) {
         throw const core.AuthException('Sign up failed');
+      }
+      if (response.session == null) {
+        throw const core.AuthException(
+          'Confirme seu email antes de acessar. Verifique sua caixa de entrada.',
+        );
       }
       await client.from('profiles').upsert({
         'id': response.user!.id,
@@ -115,6 +125,23 @@ class AuthRemoteDataSourceImpl implements AuthRemoteDataSource {
         throw const core.AuthException('No current user');
       }
       return _fetchProfile(user.id);
+    } on AuthException catch (e) {
+      throw core.AuthException(e.message);
+    } catch (e) {
+      throw core.AuthException(e.toString());
+    }
+  }
+
+  @override
+  Future<void> sendPasswordResetEmail({
+    required String email,
+    String? redirectTo,
+  }) async {
+    try {
+      await client.auth.resetPasswordForEmail(
+        email,
+        redirectTo: redirectTo,
+      );
     } on AuthException catch (e) {
       throw core.AuthException(e.message);
     } catch (e) {
